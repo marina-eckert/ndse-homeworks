@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Редактирование книги</title>
+</head>
+<body>
+  <h1>Редактирование книги</h1>
+
+  <form action="/api/books/<%= book.id %>/update" method="POST">
+    <p>
+      <label>
+        Название:
+        <input
+          type="text"
+          name="title"
+          value="<%= book.title %>"
+        >
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Описание:
+        <textarea name="description"><%= book.description %></textarea>
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Автор:
+        <input
+          type="text"
+          name="authors"
+          value="<%= book.authors %>"
+        >
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Избранное:
+        <input
+          type="checkbox"
+          name="favorite"
+          value="true"
+          <%= book.favorite ? "checked" : "" %>
+        >
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Обложка:
+        <input
+          type="text"
+          name="fileCover"
+          value="<%= book.fileCover %>"
+        >
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Имя файла:
+        <input
+          type="text"
+          name="fileName"
+          value="<%= book.fileName %>"
+        >
+      </label>
+    </p>
+
+    <button type="submit">Сохранить</button>
+  </form>
+
+  <br>
+  <a href="/api/books/<%= book.id %>">Вернуться к книге</a>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Создание книги</title>
+  </head>
+  <body>
+    <h1>Создание книги</h1>
+
+    <form action="/api/books" method="POST" enctype="multipart/form-data">
+      <p>
+        <label>
+          Название:
+          <input type="text" name="title" />
+        </label>
+      </p>
+
+      <p>
+        <label>
+          Описание:
+          <textarea name="description"></textarea>
+        </label>
+      </p>
+
+      <p>
+        <label>
+          Автор:
+          <input type="text" name="authors" />
+        </label>
+      </p>
+
+      <p>
+        <label>
+          Избранное:
+          <input type="checkbox" name="favorite" value="true" />
+        </label>
+      </p>
+
+      <p>
+        <label>
+          Обложка:
+          <input type="text" name="fileCover" />
+        </label>
+      </p>
+
+      <p>
+        <label>
+          Имя файла:
+          <input type="text" name="fileName" />
+        </label>
+      </p>
+
+      <p>
+        <label>
+          Файл книги:
+          <input type="file" name="fileBook" />
+        </label>
+      </p>
+
+      <button type="submit">Создать</button>
+    </form>
+
+    <br />
+    <a href="/api/books">Вернуться к списку</a>
+  </body>
+</html>
