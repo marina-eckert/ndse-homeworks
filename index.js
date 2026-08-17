@@ -1,43 +1,93 @@
-const fs = require("fs");
-const readline = require("readline");
+const express = require("express");
 
-const logFile = process.argv[2];
+const app = express();
+const PORT = 3000;
 
-if (!logFile) {
-  console.log("Укажите имя файла для логирования");
-  process.exit();
-}
+app.use(express.json());
 
-const number = Math.floor(Math.random() * 2) + 1;
+const books = [];
 
-console.log("Орёл или решка?");
-console.log("Введите 1 или 2:");
-
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout,
+// Авторизация
+app.post("/api/user/login", (req, res) => {
+  res.status(201).json({
+    id: 1,
+    mail: "test@mail.ru",
+  });
 });
 
-rl.on("line", (input) => {
-  const guess = Number(input);
+// Получить все книги
+app.get("/api/books", (req, res) => {
+  res.json(books);
+});
 
-  if (guess !== 1 && guess !== 2) {
-    console.log("Введите 1 или 2");
-    return;
+// Получить книгу по ID
+app.get("/api/books/:id", (req, res) => {
+  const book = books.find((book) => book.id === req.params.id);
+
+  if (!book) {
+    return res.status(404).json({
+      message: "Book not found",
+    });
   }
 
-  if (guess === number) {
-    console.log("Угадали!");
-  } else {
-    console.log(`Не угадали! Было загадано ${number}`);
+  res.json(book);
+});
+
+// Создать книгу
+app.post("/api/books", (req, res) => {
+  const book = {
+    id: String(Date.now()),
+    title: req.body.title,
+    description: req.body.description,
+    authors: req.body.authors,
+    favorite: req.body.favorite,
+    fileCover: req.body.fileCover,
+    fileName: req.body.fileName,
+  };
+
+  books.push(book);
+
+  res.status(201).json(book);
+});
+
+// Редактировать книгу
+app.put("/api/books/:id", (req, res) => {
+  const index = books.findIndex((book) => book.id === req.params.id);
+
+  if (index === -1) {
+    return res.status(404).json({
+      message: "Book not found",
+    });
   }
 
-  fs.appendFileSync(
-    logFile,
-    `Загадано: ${number}, Ответ пользователя: ${guess}, Результат: ${
-      guess === number ? "Угадал" : "Не угадал"
-    }\n`,
-  );
+  books[index] = {
+    id: req.params.id,
+    title: req.body.title,
+    description: req.body.description,
+    authors: req.body.authors,
+    favorite: req.body.favorite,
+    fileCover: req.body.fileCover,
+    fileName: req.body.fileName,
+  };
 
-  rl.close();
+  res.json(books[index]);
+});
+
+// Удалить книгу
+app.delete("/api/books/:id", (req, res) => {
+  const index = books.findIndex((book) => book.id === req.params.id);
+
+  if (index === -1) {
+    return res.status(404).json({
+      message: "Book not found",
+    });
+  }
+
+  books.splice(index, 1);
+
+  res.json("ok");
+});
+
+app.listen(PORT, () => {
+  console.log(`Server started on http://localhost:${PORT}`);
 });
